@@ -1,0 +1,20 @@
+bearclip() {
+    emulate -L zsh
+
+    local path
+    path=$(/usr/bin/pbpaste)
+
+    if [[ -z "$path" ]]; then
+        print "Clipboard is emtpy."
+        return 1
+    fi
+
+    path="${(Q)path}"
+    path="${~path:A}"
+
+    local encoded="${path// /%20}"
+
+    print -rn -- "file://$encoded" | /usr/bin/pbcopy
+    print "Bear link copied to Clipboard"
+
+}

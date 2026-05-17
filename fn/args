@@ -1,0 +1,24 @@
+# zsh if KSH_AUTO is not set then you don't have to define the function name
+
+print Function parameters Example
+print $# $* 
+
+# in zsh we will use $* and not $@, Zsh won't split unless we ask
+# set two words
+# fn "$*"
+# 1 two words
+# fn "$@"
+# 2 two word
+ 
+# 2 one word
+# set 'one word'
+# fn $*
+# 1 one word
+# fn ${=*}
+# 2 one word
+
+# set hello '' there
+# args $*
+# 2 hello there
+# args "$@"
+# 3 hello there

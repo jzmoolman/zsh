@@ -1,0 +1,9 @@
+# ==============================================
+# Show $PATH in a clean, colored, deduplicated list
+# ==============================================
+showpath() {
+
+
+    print -l $path
+}
+
